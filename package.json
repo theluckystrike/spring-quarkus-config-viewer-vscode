@@ -1,0 +1,335 @@
+{
+  "name": "zovo-spring-quarkus-config-viewer",
+  "displayName": "Spring & Quarkus Config View",
+  "description": "Inspect application.yml, application.properties, application-*.yml and bootstrap.yml offline in VS Code: profile overrides, HikariCP pools, Actuator exposure and secret checks.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/spring-quarkus-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/spring-quarkus-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/spring-quarkus-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "spring-boot",
+    "quarkus",
+    "java",
+    "kotlin",
+    "application-yml",
+    "application-properties",
+    "hikaricp",
+    "actuator"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-springview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-springview.viewer",
+        "displayName": "Spring & Quarkus Config View",
+        "selector": [
+          {
+            "filenamePattern": "application.yml"
+          },
+          {
+            "filenamePattern": "application.yaml"
+          },
+          {
+            "filenamePattern": "application.properties"
+          },
+          {
+            "filenamePattern": "application-*.yml"
+          },
+          {
+            "filenamePattern": "application-*.yaml"
+          },
+          {
+            "filenamePattern": "application-*.properties"
+          },
+          {
+            "filenamePattern": "bootstrap.yml"
+          },
+          {
+            "filenamePattern": "bootstrap.yaml"
+          },
+          {
+            "filenamePattern": "bootstrap.properties"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSpringview.openWith",
+        "title": "Open in Spring & Quarkus Config View",
+        "category": "Spring & Quarkus Config View",
+        "icon": "$(server-environment)"
+      },
+      {
+        "command": "zovoSpringview.openSample",
+        "title": "Open the Sample application.yml",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.auditSpringConfig",
+        "title": "Audit Spring & Quarkus security (Pro, 1 free try)",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.diffSpringConfigs",
+        "title": "Compare two Spring/Quarkus configs (Pro, 1 free try)",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.exportSpringInventory",
+        "title": "Export Spring & Quarkus inventory (Pro, 1 free try)",
+        "category": "Spring & Quarkus Config View"
+      },
+      {
+        "command": "zovoSpringview.zovoPro.auditSpringConfig",
+        "title": "Zovo Pro: Audit Spring & Quarkus security"
+      },
+      {
+        "command": "zovoSpringview.zovoPro.diffSpringConfigs",
+        "title": "Zovo Pro: Compare two Spring/Quarkus configs"
+      },
+      {
+        "command": "zovoSpringview.zovoPro.exportSpringInventory",
+        "title": "Zovo Pro: Export Spring & Quarkus inventory"
+      },
+      {
+        "command": "zovoSpringview.zovoTitle.auditSpringConfig",
+        "title": "Zovo Pro: Audit Spring & Quarkus security"
+      },
+      {
+        "command": "zovoSpringview.zovoTitle.diffSpringConfigs",
+        "title": "Zovo Pro: Compare two Spring/Quarkus configs"
+      },
+      {
+        "command": "zovoSpringview.zovoTitle.exportSpringInventory",
+        "title": "Zovo Pro: Export Spring & Quarkus inventory"
+      },
+      {
+        "command": "zovoSpringview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSpringview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSpringview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSpringview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSpringview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSpringview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSpringview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSpringview.zovoTitle.auditSpringConfig",
+          "when": "activeCustomEditorId == 'zovo-springview.viewer' && config.zovoSpringview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSpringview.zovoTitle.diffSpringConfigs",
+          "when": "activeCustomEditorId == 'zovo-springview.viewer' && config.zovoSpringview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSpringview.zovoTitle.exportSpringInventory",
+          "when": "activeCustomEditorId == 'zovo-springview.viewer' && config.zovoSpringview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSpringview.openWith",
+          "when": "resourceFilename =~ /^(application(-[^.]+)?|bootstrap)\\.(ya?ml|properties)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSpringview.zovoPro.auditSpringConfig",
+          "when": "resourceFilename =~ /^(application(-[^.]+)?|bootstrap)\\.(ya?ml|properties)$/i && !explorerResourceIsFolder && config.zovoSpringview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSpringview.zovoPro.diffSpringConfigs",
+          "when": "resourceFilename =~ /^(application(-[^.]+)?|bootstrap)\\.(ya?ml|properties)$/i && !explorerResourceIsFolder && config.zovoSpringview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSpringview.zovoPro.exportSpringInventory",
+          "when": "resourceFilename =~ /^(application(-[^.]+)?|bootstrap)\\.(ya?ml|properties)$/i && !explorerResourceIsFolder && config.zovoSpringview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoSpringview.auditSpringConfig",
+          "when": "config.zovoSpringview.showProTools"
+        },
+        {
+          "command": "zovoSpringview.diffSpringConfigs",
+          "when": "config.zovoSpringview.showProTools"
+        },
+        {
+          "command": "zovoSpringview.exportSpringInventory",
+          "when": "config.zovoSpringview.showProTools"
+        },
+        {
+          "command": "zovoSpringview.zovoPro.auditSpringConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSpringview.zovoPro.diffSpringConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSpringview.zovoPro.exportSpringInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoSpringview.zovoTitle.auditSpringConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoSpringview.zovoTitle.diffSpringConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoSpringview.zovoTitle.exportSpringInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Spring & Quarkus Config View",
+      "properties": {
+        "zovoSpringview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Spring Boot and Quarkus config files up to this size open in Spring & Quarkus Config View."
+        },
+        "zovoSpringview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed properties, profile overrides, datasource settings and checks shown on one page."
+        },
+        "zovoSpringview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSpringview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Spring or Quarkus config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSpringview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.springview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSpringview.start",
+        "title": "Get started with Spring & Quarkus Config View",
+        "description": "Inspect application.yml, application.properties, application-*.yml and bootstrap.yml offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Spring Boot or Quarkus config file",
+            "description": "Click any application.yml, application.properties, application-*.yml or bootstrap.yml file in the Explorer, or run Open in Spring & Quarkus Config View.\n[Open the sample application.yml](command:zovoSpringview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "An application.yml file open in the viewer showing profile overrides, HikariCP pool settings, Actuator exposure and secret checks."
+            },
+            "completionEvents": [
+              "onCommand:zovoSpringview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
